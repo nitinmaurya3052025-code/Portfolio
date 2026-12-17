@@ -41,7 +41,7 @@ npm run preview
 ## Deployment
 
 - **GitHub Repository:** `https://github.com/nitinmaurya3052025-code/<repo-name>` *(pending creation & push)*
-- **Live Vercel URL:** *(pending deployment)*
+- **Live Render URL:** `https://portfolio-nu3n.onrender.com/`*
 
 ## Author
 
