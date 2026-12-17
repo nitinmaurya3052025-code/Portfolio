@@ -1,0 +1,196 @@
+.library-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #060504;
+  isolation: isolate;
+}
+
+.library-backdrop-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.library-backdrop-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 48%;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: contrast(1.06) saturate(0.96) brightness(var(--room-brightness, 0.38));
+}
+
+/* Progressive darkness layer over the room image (underneath lit candle overlays) */
+.library-room-darkness {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse 65% 68% at 15% 22%,
+      rgba(6, 8, 12, 0.42) 0%,
+      rgba(5, 4, 4, 0.78) 58%,
+      rgba(4, 3, 3, 0.9) 100%
+    );
+  opacity: var(--room-darkness, 0.76);
+}
+
+/* Layered atmospheric lighting overlays */
+.library-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.atmosphere-moonlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 58% 65% at 14% 18%,
+    rgba(122, 158, 212, 0.2) 0%,
+    rgba(78, 108, 158, 0.08) 42%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+}
+
+.atmosphere-amber-hearth {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 42% 38% at 84% 38%,
+      rgba(244, 146, 54, 0.16) 0%,
+      rgba(196, 98, 24, 0.07) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 48% 42% at 54% 62%,
+      rgba(235, 156, 68, 0.12) 0%,
+      rgba(170, 92, 28, 0.05) 52%,
+      transparent 80%
+    );
+  mix-blend-mode: screen;
+  opacity: var(--warm-atmosphere-opacity, 0.18);
+  animation: ambientWarmth 7.5s ease-in-out infinite alternate;
+}
+
+.atmosphere-shadow-depth {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(5, 4, 3, 0.56) 0%,
+      rgba(5, 4, 3, 0.08) 28%,
+      rgba(5, 4, 3, 0.06) 66%,
+      rgba(5, 4, 3, 0.72) 100%
+    ),
+    radial-gradient(
+      ellipse 88% 82% at 52% 48%,
+      transparent 44%,
+      rgba(4, 3, 3, 0.62) 80%,
+      rgba(3, 2, 2, 0.92) 100%
+    );
+}
+
+.library-dust-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.library-darkness-veil {
+  position: absolute;
+  inset: 0;
+  background-color: #050403;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes ambientWarmth {
+  0% {
+    filter: brightness(0.92);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.08);
+    transform: scale(1.015);
+  }
+  100% {
+    filter: brightness(0.96);
+    transform: scale(1.005);
+  }
+}
+
+/* Responsive framing adjustments for narrower viewports */
+@media (max-width: 1024px) {
+  .library-backdrop-image {
+    object-position: 56% 48%;
+  }
+}
+
+@media (max-width: 640px) {
+  .library-backdrop-image {
+    object-position: 58% 50%;
+  }
+
+  .atmosphere-moonlight {
+    background: radial-gradient(
+      ellipse 72% 55% at 12% 16%,
+      rgba(122, 158, 212, 0.16) 0%,
+      rgba(78, 108, 158, 0.06) 46%,
+      transparent 76%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere-amber-hearth {
+    animation: none;
+  }
+}
+
+/* Subtle antique-gold scroll progress thread along the right edge */
+.journey-progress-rail {
+  position: absolute;
+  right: clamp(10px, 1.8vw, 22px);
+  top: 50%;
+  width: 2px;
+  height: min(140px, 22dvh);
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: rgba(214, 178, 118, 0.16);
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.journey-progress-rail.is-hidden {
+  opacity: 0;
+}
+
+.journey-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: scaleY(var(--journey-progress, 0));
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 198, 116, 0.92),
+    rgba(218, 146, 56, 0.75)
+  );
+  box-shadow: 0 0 8px rgba(244, 186, 92, 0.55);
+}

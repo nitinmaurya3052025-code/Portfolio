@@ -1,0 +1,1012 @@
+/* Stage 6+: Interactive open antique journal spread */
+.journal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.65rem, 2vw, 1.75rem);
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 50%,
+    rgba(10, 7, 5, 0.36) 0%,
+    rgba(5, 4, 3, 0.72) 100%
+  );
+}
+
+.journal-book-shell {
+  width: min(1140px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.journal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.25rem;
+}
+
+.journal-location-badge {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: clamp(0.7rem, 1vw, 0.82rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(238, 214, 170, 0.88);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.journal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 174, 104, 0.42);
+  background: linear-gradient(180deg, #2b1b11 0%, #160d08 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 224, 160, 0.18);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3dfb8;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
+}
+
+.journal-close-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  border-color: rgba(238, 198, 128, 0.7);
+}
+
+.journal-close-btn:active {
+  transform: translateY(1px);
+}
+
+.journal-close-btn:focus-visible {
+  outline: 2px solid #f4cc82;
+  outline-offset: 3px;
+}
+
+/* Leather binding outer border */
+.journal-leather-cover {
+  position: relative;
+  border-radius: 10px;
+  padding: clamp(8px, 1.1vw, 14px);
+  background: linear-gradient(
+    145deg,
+    #482519 0%,
+    #2b140d 45%,
+    #1c0c07 78%,
+    #361910 100%
+  );
+  border: 1px solid rgba(206, 162, 90, 0.48);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.85),
+    0 8px 24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 2px rgba(255, 214, 146, 0.25),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Stacked page thickness frame */
+.journal-page-thickness-frame {
+  border-radius: 5px;
+  padding: 0 clamp(5px, 0.8vw, 10px) clamp(5px, 0.7vw, 9px);
+  background: repeating-linear-gradient(
+    to bottom,
+    #d6c29a 0px,
+    #d6c29a 2px,
+    #bfa87e 2px,
+    #bfa87e 3px
+  );
+  box-shadow:
+    inset 0 0 10px rgba(34, 20, 10, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Open two-page spread */
+.journal-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: min(69dvh, 620px);
+  border-radius: 3px;
+  overflow: hidden;
+  perspective: 1600px;
+  background: radial-gradient(
+    ellipse 95% 90% at 50% 48%,
+    #f6edd8 0%,
+    #ead9b6 64%,
+    #d6be93 100%
+  );
+  color: #24170e;
+  box-shadow: inset 0 0 24px rgba(72, 46, 20, 0.22);
+}
+
+/* Central spine gutter shadow and highlight */
+.journal-spine-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 46px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    to right,
+    rgba(42, 26, 12, 0) 0%,
+    rgba(42, 26, 12, 0.14) 36%,
+    rgba(28, 16, 8, 0.34) 49%,
+    rgba(255, 248, 232, 0.24) 51%,
+    rgba(42, 26, 12, 0.14) 64%,
+    rgba(42, 26, 12, 0) 100%
+  );
+}
+
+/* Animated turning parchment leaf */
+.journal-flip-leaf {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    to right,
+    #d8c29a 0%,
+    #f2e5cb 14%,
+    #f7eed8 55%,
+    #e2cca4 100%
+  );
+  box-shadow:
+    -8px 0 22px rgba(24, 14, 6, 0.28),
+    inset 4px 0 12px rgba(48, 28, 12, 0.14);
+}
+
+.journal-page {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(132, 96, 52, 0.42) transparent;
+  padding: clamp(1rem, 2.2vw, 1.85rem) clamp(1.15rem, 2.6vw, 2.2rem);
+}
+
+.journal-page-left {
+  padding-right: clamp(1.35rem, 3vw, 2.5rem);
+}
+
+.journal-page-right {
+  padding-left: clamp(1.35rem, 3vw, 2.5rem);
+}
+
+.journal-page-inner {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.6rem, 1.1vw, 0.95rem);
+  border: 1px solid rgba(140, 102, 54, 0.26);
+  box-shadow: inset 0 0 0 3px rgba(140, 102, 54, 0.08);
+}
+
+.journal-folio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(134, 96, 52, 0.24);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b4e2d;
+}
+
+.journal-page-number {
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.journal-chapter-heading {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: clamp(1.3rem, 2vw, 1.72rem);
+  font-weight: 500;
+  color: #21140b;
+  letter-spacing: 0.03em;
+  line-height: 1.18;
+}
+
+.journal-heading-rule {
+  width: 68px;
+  height: 2px;
+  margin: 0.55rem 0 0.85rem;
+  background: linear-gradient(to right, #9d7232, rgba(157, 114, 50, 0.15));
+}
+
+.journal-ornament-rule {
+  width: 84px;
+  height: 1px;
+  margin: 0.75rem auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(154, 110, 48, 0.75),
+    transparent
+  );
+}
+
+/* Frontispiece (Index Left Page) */
+.journal-frontispiece-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem 0.75rem;
+}
+
+.journal-emblem {
+  width: 48px;
+  height: 48px;
+  color: #8b6228;
+  margin-bottom: 0.75rem;
+}
+
+.journal-exlibris-eyebrow {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  color: #705230;
+  margin-bottom: 0.3rem;
+}
+
+.journal-exlibris-name {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #21140b;
+}
+
+.journal-exlibris-sub {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #4d351e;
+  margin-bottom: 0.85rem;
+}
+
+.journal-exlibris-note {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: #3a2716;
+  max-width: 36ch;
+  margin-bottom: 1.15rem;
+}
+
+.journal-begin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 96, 40, 0.55);
+  background: linear-gradient(180deg, #efe0be 0%, #dcc394 100%);
+  box-shadow:
+    0 3px 8px rgba(34, 20, 10, 0.16),
+    inset 0 1px 0 rgba(255, 252, 240, 0.8);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2a190c;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.journal-begin-btn:hover {
+  transform: translateY(-1.5px);
+  border-color: #7c541d;
+  box-shadow:
+    0 6px 14px rgba(34, 20, 10, 0.22),
+    inset 0 1px 0 rgba(255, 252, 240, 0.9);
+}
+
+.journal-begin-btn:active {
+  transform: translateY(1px);
+}
+
+.journal-folio-foot {
+  padding-top: 0.5rem;
+  text-align: center;
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(107, 78, 45, 0.72);
+}
+
+/* Interactive Table of Contents */
+.journal-index-lead {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: #553b21;
+  margin-bottom: 0.65rem;
+}
+
+.journal-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.journal-toc-item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  border-radius: 6px;
+  border: 1px solid rgba(140, 102, 52, 0.34);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 249, 235, 0.72) 0%,
+    rgba(232, 212, 174, 0.55) 100%
+  );
+  box-shadow:
+    0 2px 5px rgba(36, 22, 10, 0.12),
+    inset 0 1px 0 rgba(255, 252, 242, 0.85);
+  color: #24170e;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.journal-toc-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(154, 106, 38, 0.75);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 240, 0.92) 0%,
+    rgba(238, 218, 178, 0.78) 100%
+  );
+  box-shadow:
+    0 5px 12px rgba(36, 22, 10, 0.18),
+    inset 0 1px 0 rgba(255, 255, 248, 0.95);
+}
+
+.journal-toc-item:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(36, 22, 10, 0.16);
+}
+
+.journal-toc-item:focus-visible {
+  outline: 2px solid #8a5c1d;
+  outline-offset: 2px;
+}
+
+.journal-toc-numeral {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(146, 102, 42, 0.45);
+  background: linear-gradient(145deg, #e7cfa0 0%, #c9a667 100%);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #2d1b0c;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 226, 0.7);
+}
+
+.journal-toc-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.journal-toc-title {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #22140b;
+  line-height: 1.2;
+}
+
+.journal-toc-sub {
+  font-size: 0.74rem;
+  color: #654a2d;
+}
+
+.journal-toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(122, 86, 46, 0.4);
+  margin: 0 0.25rem;
+}
+
+.journal-toc-action {
+  flex-shrink: 0;
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c541f;
+  transition: transform 0.18s ease;
+}
+
+.journal-toc-item:hover .journal-toc-action {
+  transform: translateX(2px);
+  color: #4f320d;
+}
+
+/* Chapter Content Typography */
+.journal-subheading {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #2b1a0e;
+  margin-bottom: 0.2rem;
+}
+
+.journal-lead-line {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #614426;
+  margin-bottom: 0.85rem;
+}
+
+.journal-prose,
+.journal-prose-intro {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #2d1e12;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.journal-dropcap::first-letter {
+  float: left;
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 2.55rem;
+  line-height: 0.85;
+  padding: 0.12rem 0.42rem 0 0;
+  color: #7c521b;
+  font-weight: 600;
+}
+
+.journal-section-title {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #2c1b0e;
+  margin-bottom: 0.85rem;
+}
+
+.journal-pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.journal-pillar-item {
+  padding: 0.65rem 0.8rem;
+  border-left: 2px solid #9d7232;
+  background: rgba(255, 249, 236, 0.45);
+}
+
+.journal-pillar-title {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #28180d;
+  margin-bottom: 0.2rem;
+}
+
+.journal-pillar-detail {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #4b341e;
+}
+
+/* Education */
+.journal-plaque {
+  margin-top: 0.5rem;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  border: 1px solid rgba(146, 106, 52, 0.42);
+  background: rgba(255, 249, 236, 0.52);
+  box-shadow: inset 0 0 0 3px rgba(146, 106, 52, 0.1);
+}
+
+.journal-plaque-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #735430;
+  margin-bottom: 0.45rem;
+}
+
+.journal-plaque-title {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #23150b;
+}
+
+.journal-plaque-degree {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.94rem;
+  font-style: italic;
+  color: #462f1a;
+  line-height: 1.45;
+}
+
+.journal-ledger-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.journal-ledger-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(146, 106, 52, 0.36);
+  background: rgba(255, 249, 236, 0.55);
+}
+
+.journal-stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: #735430;
+}
+
+.journal-stat-value {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #24160b;
+}
+
+/* Technical Skills */
+.journal-skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.journal-skill-cat {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #362110;
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.22rem;
+  border-bottom: 1px dashed rgba(138, 100, 52, 0.36);
+}
+
+.journal-skill-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.journal-skill-tag {
+  padding: 0.34rem 0.68rem;
+  border-radius: 4px;
+  border: 1px solid rgba(144, 104, 52, 0.38);
+  background: rgba(255, 250, 238, 0.68);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.83rem;
+  color: #2b1b0f;
+}
+
+/* Projects */
+.journal-projects-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.journal-project-entry {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(140, 102, 52, 0.34);
+  border-radius: 4px;
+  background: rgba(255, 250, 238, 0.52);
+  box-shadow: 0 2px 6px rgba(38, 22, 10, 0.08);
+}
+
+.journal-project-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.journal-project-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #8c6329;
+  color: #fbf2dd;
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.journal-project-title {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #21140b;
+}
+
+.journal-project-desc {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #422c18;
+  margin-bottom: 0.35rem;
+}
+
+.journal-project-tech {
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: #5b4024;
+  margin-bottom: 0.42rem;
+}
+
+.journal-project-features {
+  margin-left: 1.05rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #2f1f12;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.journal-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.journal-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(142, 98, 38, 0.55);
+  background: linear-gradient(180deg, #efe0be 0%, #dcc190 100%);
+  box-shadow:
+    0 2px 5px rgba(34, 20, 10, 0.14),
+    inset 0 1px 0 rgba(255, 252, 240, 0.8);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2a190c;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.journal-ext-link:hover {
+  transform: translateY(-1.5px);
+  border-color: #6b4614;
+  box-shadow: 0 4px 10px rgba(34, 20, 10, 0.2);
+}
+
+.journal-ext-link:active {
+  transform: translateY(1px);
+}
+
+/* Achievements & Certifications */
+.journal-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.journal-record-card {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.78rem 0.85rem;
+  border: 1px solid rgba(142, 104, 52, 0.34);
+  background: rgba(255, 250, 238, 0.56);
+}
+
+.journal-record-index {
+  flex-shrink: 0;
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #8b6024;
+  padding-top: 0.1rem;
+}
+
+.journal-record-title {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #23150b;
+  margin-bottom: 0.22rem;
+}
+
+.journal-record-note {
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #4a331d;
+}
+
+.journal-cert-plaque {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(146, 106, 52, 0.42);
+  background: rgba(255, 250, 238, 0.62);
+  box-shadow: inset 0 0 0 2px rgba(146, 106, 52, 0.1);
+}
+
+.journal-cert-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #775630;
+  margin-bottom: 0.35rem;
+}
+
+.journal-cert-title {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #23150b;
+  line-height: 1.35;
+  margin-bottom: 0.22rem;
+}
+
+.journal-cert-issuer {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #563c22;
+}
+
+/* Contact */
+.journal-contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.journal-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(142, 98, 38, 0.48);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 238, 0.84) 0%,
+    rgba(235, 214, 174, 0.65) 100%
+  );
+  box-shadow:
+    0 3px 8px rgba(34, 20, 10, 0.12),
+    inset 0 1px 0 rgba(255, 252, 242, 0.85);
+  text-decoration: none;
+  color: #23150b;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.journal-contact-card:hover {
+  transform: translateY(-2px);
+  border-color: #78501a;
+  box-shadow: 0 6px 14px rgba(34, 20, 10, 0.18);
+}
+
+.journal-contact-card:active {
+  transform: translateY(1px);
+}
+
+.journal-contact-label {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #21140b;
+}
+
+.journal-contact-handle {
+  font-size: 0.82rem;
+  color: #5e4123;
+  word-break: break-word;
+}
+
+.journal-contact-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.2rem;
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7f5721;
+}
+
+/* Bottom tactile page navigation bar */
+.journal-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0 0.25rem;
+}
+
+.journal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 174, 104, 0.45);
+  background: linear-gradient(180deg, #2d1d12 0%, #170f09 100%);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.62),
+    0 2px 0 #0c0704,
+    inset 0 1px 0 rgba(255, 224, 162, 0.2);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: clamp(0.74rem, 1vw, 0.84rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f3dfb8;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.journal-nav-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(238, 198, 128, 0.75);
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.7),
+    0 3px 0 #0c0704,
+    inset 0 1px 0 rgba(255, 224, 162, 0.28);
+}
+
+.journal-nav-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+.journal-nav-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.journal-nav-btn:focus-visible {
+  outline: 2px solid #f4cc82;
+  outline-offset: 3px;
+}
+
+.journal-nav-index-btn {
+  border-color: rgba(226, 184, 112, 0.6);
+}
+
+/* Responsive Tablet & Mobile single-folio readable layout */
+@media (max-width: 859px) {
+  .journal-overlay {
+    padding: 0.55rem;
+  }
+
+  .journal-book-shell {
+    gap: 0.45rem;
+  }
+
+  .journal-spread {
+    grid-template-columns: 1fr;
+    height: min(74dvh, 660px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .journal-spine-crease,
+  .journal-flip-leaf {
+    display: none !important;
+  }
+
+  .journal-page {
+    height: auto;
+    overflow-y: visible;
+    padding: 0.85rem;
+  }
+
+  .journal-page-left {
+    padding-right: 0.85rem;
+    border-bottom: 1px solid rgba(138, 100, 52, 0.24);
+  }
+
+  .journal-page-right {
+    padding-left: 0.85rem;
+  }
+
+  .journal-nav-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 480px) {
+  .journal-location-badge {
+    font-size: 0.64rem;
+    letter-spacing: 0.09em;
+  }
+
+  .journal-close-btn {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.68rem;
+  }
+
+  .journal-toc-action {
+    display: none;
+  }
+
+  .journal-toc-dots {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journal-close-btn,
+  .journal-begin-btn,
+  .journal-toc-item,
+  .journal-toc-action,
+  .journal-ext-link,
+  .journal-contact-card,
+  .journal-nav-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,152 @@
+/* Stage 5: 3D study table overlay & tactile book opening control */
+.study-table-3d-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.study-table-3d-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Soft desk darkening pool under the 3D objects for visual grounding */
+.study-table-shadow-pool {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 58% 46% at 50% 56%,
+    rgba(6, 4, 3, 0.72) 0%,
+    rgba(6, 4, 3, 0.44) 48%,
+    rgba(6, 4, 3, 0.12) 78%,
+    transparent 100%
+  );
+}
+
+/* Tactile 3D antique brass clasp button */
+.book-open-control-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.35rem, 4.5vh, 2.75rem);
+  transform: translateX(-50%);
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.book-open-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    145deg,
+    #e5bc6f 0%,
+    #9f7432 45%,
+    #543915 100%
+  );
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.72),
+    0 4px 0 #34220c,
+    0 0 24px rgba(235, 168, 72, 0.2);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s ease;
+}
+
+.book-open-button-rim {
+  position: absolute;
+  inset: 1px;
+  border-radius: 999px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 232, 180, 0.42);
+}
+
+.book-open-button-face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 1.55rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #2e1e13 0%,
+    #1a110b 65%,
+    #120c07 100%
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 224, 162, 0.22),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.75);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: clamp(0.82rem, 1.1vw, 0.94rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f3dfb8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.book-open-icon {
+  width: 18px;
+  height: 18px;
+  color: #dfb464;
+  transition: transform 0.22s ease;
+}
+
+.book-open-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.78),
+    0 6px 0 #34220c,
+    0 0 32px rgba(245, 184, 92, 0.34);
+}
+
+.book-open-button:hover:not(:disabled) .book-open-icon {
+  transform: scale(1.08);
+}
+
+.book-open-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.78),
+    0 1px 0 #34220c,
+    0 0 18px rgba(235, 168, 72, 0.26);
+}
+
+.book-open-button:focus-visible {
+  outline: 2px solid #f4cc82;
+  outline-offset: 4px;
+}
+
+.book-open-button:disabled {
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .book-open-button-face {
+    padding: 0.72rem 1.35rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-open-button,
+  .book-open-icon {
+    transition: none;
+  }
+}

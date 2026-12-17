@@ -1,0 +1,36 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #060504;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: #060504;
+  color: #f5f2eb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root,
+.app-root {
+  width: 100%;
+  min-height: 100dvh;
+  background-color: #060504;
+}
+
+.scroll-journey-track {
+  position: relative;
+  width: 100%;
+  height: 480vh;
+}

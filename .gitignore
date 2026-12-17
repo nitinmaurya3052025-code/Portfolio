@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Vercel local state
+.vercel/
+
+# Environment & local files
+.env
+.env.*
+.DS_Store
+*.log
